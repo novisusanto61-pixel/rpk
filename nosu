@@ -1,0 +1,1331 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generator RPK</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .gradient-bg {
+      background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%);
+    }
+    .card-shadow {
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    }
+    .input-focus:focus {
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+    }
+    .output-table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+    .output-table th, .output-table td {
+      border: 1px solid #d1d5db;
+      padding: 10px 14px;
+      text-align: justify;
+    }
+    .output-table th {
+      background: #f3f4f6;
+      font-weight: 600;
+    }
+    @media print {
+      .no-print { display: none; }
+    }
+    .checkbox-grid label {
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .checkbox-grid label:hover {
+      background: #eff6ff;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-gray-50 overflow-auto">
+  <div class="min-h-full w-full"><!-- Header -->
+   <header class="gradient-bg text-white py-8 px-4">
+    <div class="max-w-5xl mx-auto text-center">
+     <h1 id="app-title" class="text-3xl md:text-4xl font-bold mb-2">Generator RPK</h1>
+     <p id="app-subtitle" class="text-blue-100 text-lg">Rencana Pembelajaran Kokurikuler</p>
+    </div>
+   </header>
+   <main class="max-w-5xl mx-auto px-4 py-8"><!-- Form Section -->
+    <div id="form-section" class="bg-white rounded-2xl card-shadow p-6 md:p-8 mb-8">
+     <form id="rpk-form" class="space-y-6"><!-- Identitas Satuan Pendidikan -->
+      <fieldset class="border border-gray-200 rounded-xl p-5"><legend class="text-lg font-semibold text-gray-800 px-2">📋 Identitas Satuan Pendidikan</legend>
+       <div class="grid md:grid-cols-2 gap-4 mt-4">
+        <div><label class="block text-sm font-medium text-gray-700 mb-1">Nama Satuan Pendidikan <span class="text-red-500">*</span></label> <input type="text" id="nama-sekolah" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg input-focus focus:border-blue-500 focus:outline-none transition" placeholder="SDN 1 Contoh">
+        </div>
+        <div><label class="block text-sm font-medium text-gray-700 mb-1">Semester <span class="text-red-500">*</span></label> <select id="semester" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg input-focus focus:border-blue-500 focus:outline-none transition"> <option value="">Pilih Semester</option> <option value="Ganjil">Ganjil</option> <option value="Genap">Genap</option> </select>
+        </div>
+       </div>
+      </fieldset><!-- Data Guru & Kepala Sekolah -->
+      <fieldset class="border border-gray-200 rounded-xl p-5"><legend class="text-lg font-semibold text-gray-800 px-2">👤 Data Guru &amp; Kepala Sekolah</legend>
+       <div class="grid md:grid-cols-2 gap-4 mt-4">
+        <div><label class="block text-sm font-medium text-gray-700 mb-1">Nama Guru <span class="text-red-500">*</span></label> <input type="text" id="nama-guru" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg input-focus focus:border-blue-500 focus:outline-none transition" placeholder="Budi Santoso, S.Pd">
+        </div>
+        <div><label class="block text-sm font-medium text-gray-700 mb-1">NIP Guru <span class="text-red-500">*</span></label> <input type="text" id="nip-guru" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg input-focus focus:border-blue-500 focus:outline-none transition" placeholder="198501012010011001">
+        </div>
+        <div><label class="block text-sm font-medium text-gray-700 mb-1">Nama Kepala Sekolah <span class="text-red-500">*</span></label> <input type="text" id="nama-kepsek" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg input-focus focus:border-blue-500 focus:outline-none transition" placeholder="Dr. Ahmad Wijaya, M.Pd">
+        </div>
+        <div><label class="block text-sm font-medium text-gray-700 mb-1">NIP Kepala Sekolah <span class="text-red-500">*</span></label> <input type="text" id="nip-kepsek" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg input-focus focus:border-blue-500 focus:outline-none transition" placeholder="197001011995031001">
+        </div>
+       </div>
+      </fieldset><!-- Jenjang & Kelas -->
+      <fieldset class="border border-gray-200 rounded-xl p-5"><legend class="text-lg font-semibold text-gray-800 px-2">🎓 Jenjang &amp; Kelas</legend>
+       <div class="grid md:grid-cols-2 gap-4 mt-4">
+        <div><label class="block text-sm font-medium text-gray-700 mb-1">Jenjang Pendidikan <span class="text-red-500">*</span></label> <select id="jenjang" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg input-focus focus:border-blue-500 focus:outline-none transition"> <option value="">Pilih Jenjang</option> <option value="SD">SD (Sekolah Dasar)</option> <option value="SMP">SMP (Sekolah Menengah Pertama)</option> <option value="SMA">SMA (Sekolah Menengah Atas)</option> </select>
+        </div>
+        <div><label class="block text-sm font-medium text-gray-700 mb-1">Kelas <span class="text-red-500">*</span></label> <select id="kelas" required disabled class="w-full px-4 py-2.5 border border-gray-300 rounded-lg input-focus focus:border-blue-500 focus:outline-none transition bg-gray-100"> <option value="">Pilih Jenjang Dulu</option> </select>
+        </div>
+       </div>
+      </fieldset><!-- Tema & Tujuan -->
+      <fieldset class="border border-gray-200 rounded-xl p-5"><legend class="text-lg font-semibold text-gray-800 px-2">📚 Tema &amp; Tujuan Pembelajaran</legend>
+       <div class="space-y-4 mt-4">
+        <div><label class="block text-sm font-medium text-gray-700 mb-1">Tema Kokurikuler <span class="text-red-500">*</span></label> <input type="text" id="tema" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg input-focus focus:border-blue-500 focus:outline-none transition" placeholder="Contoh: Kearifan Lokal dalam Menjaga Lingkungan">
+        </div>
+        <div><label class="block text-sm font-medium text-gray-700 mb-1">Tujuan Pembelajaran <span class="text-red-500">*</span></label> <textarea id="tujuan" required rows="3" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg input-focus focus:border-blue-500 focus:outline-none transition resize-none" placeholder="Contoh: Peserta didik mampu mengidentifikasi dan menganalisis praktik kearifan lokal dalam menjaga kelestarian lingkungan..."></textarea>
+        </div>
+       </div>
+      </fieldset><!-- Pertemuan & Durasi -->
+      <fieldset class="border border-gray-200 rounded-xl p-5"><legend class="text-lg font-semibold text-gray-800 px-2">⏱️ Pertemuan &amp; Durasi</legend>
+       <div class="grid md:grid-cols-2 gap-4 mt-4">
+        <div><label class="block text-sm font-medium text-gray-700 mb-1">Jumlah Pertemuan <span class="text-red-500">*</span></label> <input type="number" id="jumlah-pertemuan" required min="1" max="16" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg input-focus focus:border-blue-500 focus:outline-none transition" placeholder="4">
+        </div>
+        <div><label class="block text-sm font-medium text-gray-700 mb-1">Durasi Setiap Pertemuan <span class="text-red-500">*</span></label> <input type="text" id="durasi" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg input-focus focus:border-blue-500 focus:outline-none transition" placeholder="2 × 35 menit">
+        </div>
+       </div>
+      </fieldset><!-- Praktik Pedagogis per Pertemuan -->
+      <fieldset class="border border-gray-200 rounded-xl p-5"><legend class="text-lg font-semibold text-gray-800 px-2">📖 Praktik Pedagogis per Pertemuan</legend>
+       <div id="praktik-container" class="mt-4 space-y-3">
+        <p class="text-gray-500 text-sm italic">Masukkan jumlah pertemuan terlebih dahulu untuk mengatur praktik pedagogis.</p>
+       </div>
+      </fieldset><!-- Dimensi Profil Pelajar Pancasila -->
+      <fieldset class="border border-gray-200 rounded-xl p-5"><legend class="text-lg font-semibold text-gray-800 px-2">🌟 Dimensi Profil Pelajar Pancasila</legend>
+       <p class="text-sm text-gray-500 mb-3 mt-2">Pilih minimal satu dimensi yang relevan dengan pembelajaran</p>
+       <div class="checkbox-grid grid grid-cols-2 md:grid-cols-4 gap-2"><label class="flex items-center gap-2 p-2 rounded-lg border border-gray-200 hover:border-blue-300"> <input type="checkbox" name="dimensi" value="Beriman, Bertakwa kepada Tuhan YME, dan Berakhlak Mulia" class="w-4 h-4 text-blue-600 rounded"> <span class="text-sm">Keimanan &amp; Ketakwaan</span> </label> <label class="flex items-center gap-2 p-2 rounded-lg border border-gray-200 hover:border-blue-300"> <input type="checkbox" name="dimensi" value="Berkebinekaan Global" class="w-4 h-4 text-blue-600 rounded"> <span class="text-sm">Kewargaan</span> </label> <label class="flex items-center gap-2 p-2 rounded-lg border border-gray-200 hover:border-blue-300"> <input type="checkbox" name="dimensi" value="Bernalar Kritis" class="w-4 h-4 text-blue-600 rounded"> <span class="text-sm">Penalaran Kritis</span> </label> <label class="flex items-center gap-2 p-2 rounded-lg border border-gray-200 hover:border-blue-300"> <input type="checkbox" name="dimensi" value="Kreatif" class="w-4 h-4 text-blue-600 rounded"> <span class="text-sm">Kreativitas</span> </label> <label class="flex items-center gap-2 p-2 rounded-lg border border-gray-200 hover:border-blue-300"> <input type="checkbox" name="dimensi" value="Bergotong Royong" class="w-4 h-4 text-blue-600 rounded"> <span class="text-sm">Kolaborasi</span> </label> <label class="flex items-center gap-2 p-2 rounded-lg border border-gray-200 hover:border-blue-300"> <input type="checkbox" name="dimensi" value="Mandiri" class="w-4 h-4 text-blue-600 rounded"> <span class="text-sm">Kemandirian</span> </label> <label class="flex items-center gap-2 p-2 rounded-lg border border-gray-200 hover:border-blue-300"> <input type="checkbox" name="dimensi" value="Sehat Jasmani dan Rohani" class="w-4 h-4 text-blue-600 rounded"> <span class="text-sm">Kesehatan</span> </label> <label class="flex items-center gap-2 p-2 rounded-lg border border-gray-200 hover:border-blue-300"> <input type="checkbox" name="dimensi" value="Komunikatif" class="w-4 h-4 text-blue-600 rounded"> <span class="text-sm">Komunikasi</span> </label>
+       </div>
+      </fieldset><!-- Submit Button -->
+      <div class="flex justify-center pt-4"><button type="submit" id="generate-btn" class="px-8 py-3 bg-gradient-to-r from-blue-600 to-blue-700 text-white font-semibold rounded-xl hover:from-blue-700 hover:to-blue-800 transform hover:scale-105 transition-all duration-200 shadow-lg flex items-center gap-2">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg> Generate RPK </button>
+      </div>
+     </form>
+    </div><!-- Output Section -->
+    <div id="output-section" class="hidden">
+     <div class="bg-white rounded-2xl card-shadow p-6 md:p-8 mb-6">
+      <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
+       <h2 class="text-2xl font-bold text-gray-800">📄 Hasil Rencana Pembelajaran Kokurikuler</h2>
+       <div class="flex gap-3 no-print"><button id="print-btn" class="px-4 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition flex items-center gap-2">
+         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+         </svg> Cetak </button> <button id="download-btn" class="px-4 py-2 bg-green-600 text-white font-medium rounded-lg hover:bg-green-700 transition flex items-center gap-2">
+         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+         </svg> Download Word </button> <button id="new-btn" class="px-4 py-2 bg-gray-600 text-white font-medium rounded-lg hover:bg-gray-700 transition flex items-center gap-2">
+         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+         </svg> Buat Baru </button>
+       </div>
+      </div>
+      <div id="output-content" class="prose max-w-none text-gray-800"><!-- Generated content will be inserted here -->
+      </div>
+     </div>
+    </div><!-- Loading Overlay -->
+    <div id="loading-overlay" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+     <div class="bg-white rounded-2xl p-8 text-center max-w-sm mx-4">
+      <div class="animate-spin w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full mx-auto mb-4"></div>
+      <p class="text-lg font-semibold text-gray-800">Sedang Membuat RPK...</p>
+      <p class="text-gray-500 text-sm mt-2">Mohon tunggu sebentar</p>
+     </div>
+    </div><!-- Toast Notification -->
+    <div id="toast" class="hidden fixed bottom-4 right-4 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg z-50 flex items-center gap-2">
+     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+     </svg><span id="toast-message">Berhasil disalin!</span>
+    </div>
+   </main>
+   <footer class="bg-gray-800 text-white py-6 px-4 mt-8">
+    <div class="max-w-5xl mx-auto text-center">
+     <p class="text-gray-400 text-sm">© 2024 Generator RPK - Rencana Pembelajaran Kokurikuler</p>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      app_title: 'Generator RPK',
+      subtitle: 'Rencana Pembelajaran Kokurikuler',
+      primary_color: '#1e3a5f',
+      secondary_color: '#3d7ab5'
+    };
+
+    let config = { ...defaultConfig };
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (newConfig) => {
+          config = { ...defaultConfig, ...newConfig };
+          document.getElementById('app-title').textContent = config.app_title || defaultConfig.app_title;
+          document.getElementById('app-subtitle').textContent = config.subtitle || defaultConfig.subtitle;
+        },
+        mapToCapabilities: (cfg) => ({
+          recolorables: [],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (cfg) => new Map([
+          ['app_title', cfg.app_title || defaultConfig.app_title],
+          ['subtitle', cfg.subtitle || defaultConfig.subtitle]
+        ])
+      });
+    }
+
+    // DOM Elements
+    const form = document.getElementById('rpk-form');
+    const jenjangSelect = document.getElementById('jenjang');
+    const kelasSelect = document.getElementById('kelas');
+    const jumlahPertemuanInput = document.getElementById('jumlah-pertemuan');
+    const praktikContainer = document.getElementById('praktik-container');
+    const formSection = document.getElementById('form-section');
+    const outputSection = document.getElementById('output-section');
+    const outputContent = document.getElementById('output-content');
+    const loadingOverlay = document.getElementById('loading-overlay');
+    const newBtn = document.getElementById('new-btn');
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toast-message');
+
+    // Kelas options based on jenjang
+    const kelasOptions = {
+      SD: ['I', 'II', 'III', 'IV', 'V', 'VI'],
+      SMP: ['VII', 'VIII', 'IX'],
+      SMA: ['X', 'XI', 'XII']
+    };
+
+    // Event: Update kelas options when jenjang changes
+    jenjangSelect.addEventListener('change', () => {
+      const jenjang = jenjangSelect.value;
+      kelasSelect.innerHTML = '<option value="">Pilih Kelas</option>';
+      
+      if (jenjang && kelasOptions[jenjang]) {
+        kelasSelect.disabled = false;
+        kelasSelect.classList.remove('bg-gray-100');
+        kelasOptions[jenjang].forEach(kelas => {
+          const option = document.createElement('option');
+          option.value = kelas;
+          option.textContent = `Kelas ${kelas}`;
+          kelasSelect.appendChild(option);
+        });
+      } else {
+        kelasSelect.disabled = true;
+        kelasSelect.classList.add('bg-gray-100');
+      }
+    });
+
+    // Event: Generate praktik pedagogis fields when jumlah pertemuan changes
+    jumlahPertemuanInput.addEventListener('change', () => {
+      const jumlah = parseInt(jumlahPertemuanInput.value) || 0;
+      praktikContainer.innerHTML = '';
+      
+      if (jumlah > 0 && jumlah <= 16) {
+        for (let i = 1; i <= jumlah; i++) {
+          const div = document.createElement('div');
+          div.className = 'flex items-center gap-3';
+          div.innerHTML = `
+            <label class="text-sm font-medium text-gray-700 w-32">Pertemuan ${i}:</label>
+            <select name="praktik-${i}" required class="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none transition">
+              <option value="">Pilih Praktik</option>
+              <option value="PjBL">PjBL (Project Based Learning)</option>
+              <option value="Inquiry Learning">Inquiry Learning</option>
+              <option value="PBL">PBL (Problem Based Learning)</option>
+              <option value="Study Literatur">Study Literatur</option>
+            </select>
+          `;
+          praktikContainer.appendChild(div);
+        }
+      } else if (jumlah > 16) {
+        praktikContainer.innerHTML = '<p class="text-red-500 text-sm">Maksimal 16 pertemuan.</p>';
+      } else {
+        praktikContainer.innerHTML = '<p class="text-gray-500 text-sm italic">Masukkan jumlah pertemuan (1-16) untuk mengatur praktik pedagogis.</p>';
+      }
+    });
+
+    // Form submission
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      // Validate dimensi selection
+      const dimensiChecked = document.querySelectorAll('input[name="dimensi"]:checked');
+      if (dimensiChecked.length === 0) {
+        showToast('Pilih minimal satu dimensi Profil Pelajar Pancasila!', 'error');
+        return;
+      }
+
+      // Show loading
+      loadingOverlay.classList.remove('hidden');
+      
+      // Collect form data
+      const formData = {
+        namaSekolah: document.getElementById('nama-sekolah').value,
+        semester: document.getElementById('semester').value,
+        namaGuru: document.getElementById('nama-guru').value,
+        nipGuru: document.getElementById('nip-guru').value,
+        namaKepsek: document.getElementById('nama-kepsek').value,
+        nipKepsek: document.getElementById('nip-kepsek').value,
+        jenjang: document.getElementById('jenjang').value,
+        kelas: document.getElementById('kelas').value,
+        tema: document.getElementById('tema').value,
+        tujuan: document.getElementById('tujuan').value,
+        jumlahPertemuan: parseInt(document.getElementById('jumlah-pertemuan').value),
+        durasi: document.getElementById('durasi').value,
+        dimensi: Array.from(dimensiChecked).map(cb => cb.value),
+        praktikPerPertemuan: []
+      };
+
+      // Collect praktik per pertemuan
+      for (let i = 1; i <= formData.jumlahPertemuan; i++) {
+        const praktik = document.querySelector(`select[name="praktik-${i}"]`).value;
+        formData.praktikPerPertemuan.push(praktik);
+      }
+
+      // Generate RPK
+      setTimeout(() => {
+        generateRPK(formData);
+        loadingOverlay.classList.add('hidden');
+      }, 1500);
+    });
+
+    // Generate RPK Content
+    function generateRPK(data) {
+      const lintasDisiplin = generateLintasDisiplin(data.tema);
+      const topikPembelajaran = generateTopik(data.tema, data.jumlahPertemuan);
+      const kemitraan = generateKemitraan(data.tema);
+      const lingkungan = generateLingkungan(data.tema);
+      const digitalTools = generateDigitalTools(data.tema);
+      const karakterSiswa = generateKarakterSiswa(data.jenjang, data.kelas);
+      
+      const today = new Date();
+      const formattedDate = today.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+
+      let html = `
+        <div style="font-family: 'Times New Roman', serif; line-height: 1.6; text-align: justify;">
+          <!-- Header -->
+          <div style="text-align: center; margin-bottom: 30px;">
+            <h1 style="font-size: 18pt; font-weight: bold; margin-bottom: 5px;">RENCANA PEMBELAJARAN KOKURIKULER</h1>
+            <h2 style="font-size: 14pt; font-weight: bold; margin-bottom: 20px;">(Berbasis Proyek - PjBL)</h2>
+          </div>
+
+          <!-- A. IDENTITAS -->
+          <h3 style="font-size: 12pt; font-weight: bold; margin-top: 20px; margin-bottom: 10px;">A. IDENTITAS</h3>
+          <table class="output-table" style="margin-bottom: 20px;">
+            <tr>
+              <td style="width: 35%; font-weight: 600;">Nama Satuan Pendidikan</td>
+              <td>${data.namaSekolah}</td>
+            </tr>
+            <tr>
+              <td style="font-weight: 600;">Tema Kokurikuler</td>
+              <td>${data.tema}</td>
+            </tr>
+            <tr>
+              <td style="font-weight: 600;">Kelas</td>
+              <td>${data.kelas} (${data.jenjang})</td>
+            </tr>
+            <tr>
+              <td style="font-weight: 600;">Semester</td>
+              <td>${data.semester}</td>
+            </tr>
+            <tr>
+              <td style="font-weight: 600;">Durasi Pertemuan</td>
+              <td>${data.jumlahPertemuan} Pertemuan × ${data.durasi}</td>
+            </tr>
+          </table>
+
+          <!-- B. IDENTIFIKASI -->
+          <h3 style="font-size: 12pt; font-weight: bold; margin-top: 20px; margin-bottom: 10px;">B. IDENTIFIKASI</h3>
+          <table class="output-table" style="margin-bottom: 20px;">
+            <tr>
+              <td style="width: 35%; font-weight: 600;">Karakteristik Peserta Didik</td>
+              <td>${karakterSiswa}</td>
+            </tr>
+            <tr>
+              <td style="font-weight: 600;">Tema Kokurikuler</td>
+              <td>${data.tema}</td>
+            </tr>
+            <tr>
+              <td style="font-weight: 600;">Tujuan Pembelajaran Kokurikuler</td>
+              <td>${data.tujuan}</td>
+            </tr>
+            <tr>
+              <td style="font-weight: 600;">Dimensi Profil Pelajar Pancasila</td>
+              <td>${data.dimensi.join(', ')}</td>
+            </tr>
+          </table>
+
+          <!-- C. DESAIN PEMBELAJARAN -->
+          <h3 style="font-size: 12pt; font-weight: bold; margin-top: 20px; margin-bottom: 10px;">C. DESAIN PEMBELAJARAN</h3>
+          <table class="output-table" style="margin-bottom: 20px;">
+            <tr>
+              <td style="width: 35%; font-weight: 600;">Lintas Disiplin Ilmu</td>
+              <td>${lintasDisiplin}</td>
+            </tr>
+            <tr>
+              <td style="font-weight: 600;">Tujuan Pembelajaran Kokurikuler</td>
+              <td>${data.tujuan}</td>
+            </tr>
+            <tr>
+              <td style="font-weight: 600;">Topik Pembelajaran</td>
+              <td>${topikPembelajaran.join(', ')}</td>
+            </tr>
+            <tr>
+              <td style="font-weight: 600;">Praktik Pedagogis</td>
+              <td>
+                <ul style="margin: 0; padding-left: 20px;">
+                  ${data.praktikPerPertemuan.map((p, i) => `<li>Pertemuan ${i+1}: ${p}</li>`).join('')}
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td style="font-weight: 600;">Kemitraan Pembelajaran</td>
+              <td>${kemitraan}</td>
+            </tr>
+            <tr>
+              <td style="font-weight: 600;">Lingkungan Pembelajaran</td>
+              <td>${lingkungan}</td>
+            </tr>
+            <tr>
+              <td style="font-weight: 600;">Pemanfaatan Digital</td>
+              <td>${digitalTools}</td>
+            </tr>
+          </table>
+
+          <!-- D. PENGALAMAN BELAJAR -->
+          <h3 style="font-size: 12pt; font-weight: bold; margin-top: 20px; margin-bottom: 10px;">D. PENGALAMAN BELAJAR</h3>
+          ${generatePengalamanBelajar(data)}
+
+          <!-- E. ASESMEN PEMBELAJARAN -->
+          <h3 style="font-size: 12pt; font-weight: bold; margin-top: 20px; margin-bottom: 10px;">E. ASESMEN PEMBELAJARAN</h3>
+          
+          <h4 style="font-size: 11pt; font-weight: bold; margin-top: 15px;">1. Asesmen Awal (Diagnostik/Apersepsi)</h4>
+          ${generateAsesmenAwal(data)}
+          
+          <h4 style="font-size: 11pt; font-weight: bold; margin-top: 15px;">2. Asesmen Proses (Formatif)</h4>
+          ${generateAsesmenProses(data)}
+          
+          <h4 style="font-size: 11pt; font-weight: bold; margin-top: 15px;">3. Asesmen Akhir (Sumatif)</h4>
+          ${generateAsesmenAkhir(data)}
+
+          <!-- F. LAMPIRAN -->
+          <h3 style="font-size: 12pt; font-weight: bold; margin-top: 30px; margin-bottom: 10px;">F. LAMPIRAN</h3>
+          
+          <h4 style="font-size: 11pt; font-weight: bold; margin-top: 15px;">1. Ringkasan Materi</h4>
+          ${generateRingkasanMateri(data)}
+          
+          <h4 style="font-size: 11pt; font-weight: bold; margin-top: 15px;">2. Lembar Kerja Peserta Didik (LKPD)</h4>
+          ${generateLKPD(data)}
+
+          <!-- Tanda Tangan -->
+          <div style="margin-top: 50px; page-break-inside: avoid;">
+            <p style="text-align: right; margin-bottom: 30px;">..............................., ${formattedDate}</p>
+            <div style="display: flex; justify-content: space-between;">
+              <div style="text-align: left; width: 45%;">
+                <p style="margin-bottom: 5px;">Mengetahui,</p>
+                <p style="margin-bottom: 60px;">Kepala Sekolah</p>
+                <p style="font-weight: bold; margin-bottom: 5px; text-decoration: underline;">${data.namaKepsek}</p>
+                <p>NIP. ${data.nipKepsek}</p>
+              </div>
+              <div style="text-align: right; width: 45%;">
+                <p style="margin-bottom: 5px;">&nbsp;</p>
+                <p style="margin-bottom: 60px;">Guru Pengampu</p>
+                <p style="font-weight: bold; margin-bottom: 5px; text-decoration: underline;">${data.namaGuru}</p>
+                <p>NIP. ${data.nipGuru}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      outputContent.innerHTML = html;
+      formSection.classList.add('hidden');
+      outputSection.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Helper Functions
+    function generateLintasDisiplin(tema) {
+      const mapel = {
+        lingkungan: ['IPA', 'IPS', 'Bahasa Indonesia', 'Seni Budaya', 'PPKN'],
+        budaya: ['IPS', 'Seni Budaya', 'Bahasa Indonesia', 'Bahasa Daerah', 'PPKN'],
+        teknologi: ['IPA', 'Matematika', 'Informatika', 'Bahasa Indonesia'],
+        kesehatan: ['IPA', 'PJOK', 'Bahasa Indonesia', 'PPKN'],
+        ekonomi: ['IPS', 'Matematika', 'Bahasa Indonesia', 'PPKN'],
+        default: ['Bahasa Indonesia', 'IPA', 'IPS', 'Seni Budaya', 'PPKN']
+      };
+
+      const temaLower = tema.toLowerCase();
+      if (temaLower.includes('lingkungan') || temaLower.includes('alam')) return mapel.lingkungan.join(', ');
+      if (temaLower.includes('budaya') || temaLower.includes('kearifan') || temaLower.includes('tradisi')) return mapel.budaya.join(', ');
+      if (temaLower.includes('teknologi') || temaLower.includes('digital')) return mapel.teknologi.join(', ');
+      if (temaLower.includes('kesehatan') || temaLower.includes('sehat')) return mapel.kesehatan.join(', ');
+      if (temaLower.includes('ekonomi') || temaLower.includes('wirausaha')) return mapel.ekonomi.join(', ');
+      return mapel.default.join(', ');
+    }
+
+    function generateTopik(tema, jumlahPertemuan) {
+      const topikBase = [
+        `Pengenalan dan eksplorasi ${tema}`,
+        `Investigasi mendalam tentang ${tema}`,
+        `Pengumpulan data dan analisis ${tema}`,
+        `Perancangan solusi/produk terkait ${tema}`,
+        `Pembuatan produk/karya ${tema}`,
+        `Penyempurnaan dan evaluasi produk`,
+        `Presentasi dan publikasi hasil karya`,
+        `Refleksi dan tindak lanjut pembelajaran`
+      ];
+      return topikBase.slice(0, Math.min(jumlahPertemuan, topikBase.length));
+    }
+
+    function generateKemitraan(tema) {
+      const kemitraanMap = {
+        lingkungan: 'Dinas Lingkungan Hidup, Komunitas Peduli Lingkungan, POKDARWIS, Kelompok Tani',
+        budaya: 'Dinas Kebudayaan, Sanggar Seni, Tokoh Adat, Komunitas Budaya Lokal',
+        teknologi: 'Startup Lokal, Komunitas IT, Dinas Kominfo, Praktisi Teknologi',
+        kesehatan: 'Puskesmas, Dinas Kesehatan, PMI, Komunitas Sehat',
+        ekonomi: 'UMKM Lokal, Koperasi, Dinas Perdagangan, Pelaku Wirausaha',
+        default: 'Orang tua/wali murid, Tokoh masyarakat, Instansi pemerintah terkait, Komunitas lokal'
+      };
+
+      const temaLower = tema.toLowerCase();
+      if (temaLower.includes('lingkungan') || temaLower.includes('alam')) return kemitraanMap.lingkungan;
+      if (temaLower.includes('budaya') || temaLower.includes('kearifan')) return kemitraanMap.budaya;
+      if (temaLower.includes('teknologi') || temaLower.includes('digital')) return kemitraanMap.teknologi;
+      if (temaLower.includes('kesehatan')) return kemitraanMap.kesehatan;
+      if (temaLower.includes('ekonomi') || temaLower.includes('wirausaha')) return kemitraanMap.ekonomi;
+      return kemitraanMap.default;
+    }
+
+    function generateLingkungan(tema) {
+      return 'Ruang kelas, perpustakaan, laboratorium, lingkungan sekitar sekolah, lingkungan masyarakat, dan platform digital yang relevan dengan tema pembelajaran.';
+    }
+
+    function generateDigitalTools(tema) {
+      const tools = [
+        'Google Classroom (pengelolaan kelas)',
+        'Canva (desain visual dan infografis)',
+        'Google Docs/Slides (kolaborasi dokumen)',
+        'Padlet (diskusi dan berbagi ide)',
+        'YouTube (sumber video pembelajaran)',
+        'Google Forms (survei dan kuis)',
+        'Quizizz/Kahoot (gamifikasi asesmen)'
+      ];
+      return tools.join(', ');
+    }
+
+    function generateKarakterSiswa(jenjang, kelas) {
+      const karakteristik = {
+        SD: {
+          'I': 'Peserta didik berada pada tahap operasional konkret awal, memiliki rasa ingin tahu tinggi, senang bermain dan bergerak aktif, memerlukan bimbingan intensif dalam kegiatan pembelajaran.',
+          'II': 'Peserta didik mulai mengembangkan kemampuan membaca dan menulis, aktif bertanya, menyukai kegiatan berkelompok, dan mulai dapat mengikuti instruksi sederhana.',
+          'III': 'Peserta didik sudah mampu berpikir logis sederhana, mulai mandiri dalam menyelesaikan tugas, menyukai kegiatan eksplorasi, dan dapat bekerja sama dalam kelompok.',
+          'IV': 'Peserta didik berada pada masa transisi, mampu berpikir abstrak sederhana, memiliki minat belajar yang berkembang, dan mulai menunjukkan bakat dan minat tertentu.',
+          'V': 'Peserta didik sudah mampu berpikir kritis sederhana, dapat bekerja mandiri dan kelompok, memiliki tanggung jawab yang meningkat, dan aktif dalam diskusi.',
+          'VI': 'Peserta didik siap memasuki jenjang berikutnya, mampu menganalisis dan mensintesis informasi, bertanggung jawab, dan dapat memimpin kegiatan kelompok.'
+        },
+        SMP: {
+          'VII': 'Peserta didik berada pada masa transisi dari SD, mulai mengembangkan identitas diri, memiliki rasa ingin tahu yang tinggi, dan memerlukan bimbingan dalam pengelolaan emosi.',
+          'VIII': 'Peserta didik mulai berpikir abstrak, mengembangkan kemampuan analitis, aktif dalam kegiatan ekstrakurikuler, dan mulai memiliki minat karir.',
+          'IX': 'Peserta didik siap melanjutkan ke jenjang berikutnya, mampu berpikir kritis dan analitis, bertanggung jawab, dan memiliki orientasi masa depan yang jelas.'
+        },
+        SMA: {
+          'X': 'Peserta didik berada pada masa penyesuaian, mulai berpikir sistematis, mengembangkan minat akademik, dan aktif berpartisipasi dalam berbagai kegiatan.',
+          'XI': 'Peserta didik sudah terspesialisasi dalam peminatan, mampu berpikir kritis dan kreatif, memiliki kemampuan riset dasar, dan mulai merencanakan karir.',
+          'XII': 'Peserta didik siap melanjutkan pendidikan tinggi atau memasuki dunia kerja, memiliki kemampuan berpikir tingkat tinggi, mandiri, dan berorientasi pada prestasi.'
+        }
+      };
+      return karakteristik[jenjang]?.[kelas] || 'Peserta didik memiliki karakteristik yang beragam dan perlu difasilitasi sesuai dengan tahap perkembangannya.';
+    }
+
+    function generatePengalamanBelajar(data) {
+      let html = '';
+      
+      for (let i = 0; i < data.jumlahPertemuan; i++) {
+        const praktik = data.praktikPerPertemuan[i];
+        const sintaks = getSintaksPembelajaran(praktik);
+        
+        html += `
+          <div style="margin-bottom: 25px; border: 1px solid #d1d5db; border-radius: 8px; padding: 15px;">
+            <h4 style="font-size: 11pt; font-weight: bold; margin-bottom: 10px; color: #1e3a5f;">Pertemuan ${i + 1} - ${praktik}</h4>
+            
+            <table class="output-table">
+              <tr style="background: #e8f4f8;">
+                <th style="width: 20%;">Tahap</th>
+                <th style="width: 50%;">Kegiatan Pembelajaran</th>
+                <th style="width: 30%;">Pengalaman Belajar</th>
+              </tr>
+              <tr>
+                <td style="font-weight: 600; vertical-align: top;">MEMAHAMI<br><span style="font-size: 10pt; font-weight: normal;">(Pendahuluan)</span></td>
+                <td style="text-align: justify;">
+                  <ol style="margin: 0; padding-left: 20px;">
+                    <li>Guru membuka pembelajaran dengan salam dan doa bersama.</li>
+                    <li>Guru mengecek kehadiran dan kesiapan peserta didik.</li>
+                    <li>Guru melakukan apersepsi dengan mengaitkan materi sebelumnya dengan tema "${data.tema}".</li>
+                    <li>Guru menyampaikan tujuan pembelajaran dan langkah-langkah kegiatan.</li>
+                    <li>Peserta didik menyimak pemantik berupa pertanyaan/video/gambar terkait tema.</li>
+                  </ol>
+                </td>
+                <td style="vertical-align: top;">
+                  <span style="background: #dbeafe; padding: 2px 8px; border-radius: 4px; font-size: 10pt;">Berkesadaran</span><br>
+                  <span style="background: #dcfce7; padding: 2px 8px; border-radius: 4px; font-size: 10pt;">Bermakna</span>
+                </td>
+              </tr>
+              <tr>
+                <td style="font-weight: 600; vertical-align: top;">MENGAPLIKASI<br><span style="font-size: 10pt; font-weight: normal;">(Inti/Aksi)</span></td>
+                <td style="text-align: justify;">
+                  ${sintaks.inti}
+                </td>
+                <td style="vertical-align: top;">
+                  <span style="background: #dcfce7; padding: 2px 8px; border-radius: 4px; font-size: 10pt;">Bermakna</span><br>
+                  <span style="background: #fef3c7; padding: 2px 8px; border-radius: 4px; font-size: 10pt;">Menggembirakan</span>
+                </td>
+              </tr>
+              <tr>
+                <td style="font-weight: 600; vertical-align: top;">REFLEKSI<br><span style="font-size: 10pt; font-weight: normal;">(Penutup)</span></td>
+                <td style="text-align: justify;">
+                  <ol style="margin: 0; padding-left: 20px;">
+                    <li>Peserta didik bersama guru menyimpulkan pembelajaran hari ini.</li>
+                    <li>Peserta didik melakukan refleksi dengan menjawab pertanyaan: "Apa yang sudah dipelajari hari ini?", "Apa yang masih ingin dipelajari lebih lanjut?"</li>
+                    <li>Guru memberikan apresiasi dan umpan balik terhadap proses pembelajaran.</li>
+                    <li>Guru menyampaikan rencana pembelajaran pertemuan berikutnya.</li>
+                    <li>Pembelajaran ditutup dengan doa dan salam.</li>
+                  </ol>
+                </td>
+                <td style="vertical-align: top;">
+                  <span style="background: #dbeafe; padding: 2px 8px; border-radius: 4px; font-size: 10pt;">Berkesadaran</span><br>
+                  <span style="background: #dcfce7; padding: 2px 8px; border-radius: 4px; font-size: 10pt;">Bermakna</span>
+                </td>
+              </tr>
+            </table>
+          </div>
+        `;
+      }
+      
+      return html;
+    }
+
+    function getSintaksPembelajaran(praktik) {
+      const sintaks = {
+        'PjBL': {
+          inti: `
+            <p style="font-weight: 600; margin-bottom: 5px;">Sintaks Project Based Learning:</p>
+            <ol style="margin: 0; padding-left: 20px;">
+              <li><strong>Penentuan Pertanyaan Mendasar:</strong> Peserta didik mengidentifikasi pertanyaan esensial terkait tema yang akan menjadi dasar proyek.</li>
+              <li><strong>Mendesain Perencanaan Proyek:</strong> Peserta didik dalam kelompok menyusun rencana kerja, pembagian tugas, dan timeline proyek.</li>
+              <li><strong>Menyusun Jadwal:</strong> Peserta didik membuat jadwal penyelesaian proyek dengan milestone yang jelas.</li>
+              <li><strong>Memonitor Kemajuan Proyek:</strong> Guru memfasilitasi dan memantau progress kerja kelompok.</li>
+              <li><strong>Menguji Hasil:</strong> Peserta didik melakukan uji coba dan evaluasi terhadap produk/hasil proyek.</li>
+              <li><strong>Mengevaluasi Pengalaman:</strong> Peserta didik dan guru melakukan refleksi terhadap proses dan hasil proyek.</li>
+            </ol>
+          `
+        },
+        'Inquiry Learning': {
+          inti: `
+            <p style="font-weight: 600; margin-bottom: 5px;">Sintaks Inquiry Learning:</p>
+            <ol style="margin: 0; padding-left: 20px;">
+              <li><strong>Orientasi:</strong> Peserta didik diberikan stimulus untuk memunculkan rasa ingin tahu terhadap fenomena terkait tema.</li>
+              <li><strong>Merumuskan Masalah:</strong> Peserta didik merumuskan pertanyaan penelitian/masalah yang akan diinvestigasi.</li>
+              <li><strong>Merumuskan Hipotesis:</strong> Peserta didik membuat dugaan sementara terhadap permasalahan.</li>
+              <li><strong>Mengumpulkan Data:</strong> Peserta didik melakukan pengamatan, eksperimen, atau pencarian informasi.</li>
+              <li><strong>Menguji Hipotesis:</strong> Peserta didik menganalisis data untuk membuktikan hipotesis.</li>
+              <li><strong>Merumuskan Kesimpulan:</strong> Peserta didik menyimpulkan hasil investigasi berdasarkan bukti.</li>
+            </ol>
+          `
+        },
+        'PBL': {
+          inti: `
+            <p style="font-weight: 600; margin-bottom: 5px;">Sintaks Problem Based Learning:</p>
+            <ol style="margin: 0; padding-left: 20px;">
+              <li><strong>Orientasi pada Masalah:</strong> Peserta didik disajikan permasalahan nyata yang berkaitan dengan tema.</li>
+              <li><strong>Mengorganisasi Peserta Didik:</strong> Peserta didik dibagi dalam kelompok dan mendiskusikan masalah.</li>
+              <li><strong>Membimbing Penyelidikan:</strong> Peserta didik mengumpulkan informasi dan data untuk memecahkan masalah.</li>
+              <li><strong>Mengembangkan dan Menyajikan Hasil:</strong> Peserta didik menyusun solusi dan mempresentasikan hasil kerja.</li>
+              <li><strong>Menganalisis dan Mengevaluasi:</strong> Peserta didik dan guru melakukan evaluasi terhadap proses pemecahan masalah.</li>
+            </ol>
+          `
+        },
+        'Study Literatur': {
+          inti: `
+            <p style="font-weight: 600; margin-bottom: 5px;">Sintaks Study Literatur:</p>
+            <ol style="margin: 0; padding-left: 20px;">
+              <li><strong>Identifikasi Topik:</strong> Peserta didik menentukan fokus kajian literatur sesuai tema.</li>
+              <li><strong>Pencarian Sumber:</strong> Peserta didik mencari berbagai sumber literatur (buku, jurnal, artikel, video edukatif).</li>
+              <li><strong>Seleksi dan Evaluasi:</strong> Peserta didik menyeleksi sumber yang relevan dan kredibel.</li>
+              <li><strong>Analisis dan Sintesis:</strong> Peserta didik menganalisis dan menyintesis informasi dari berbagai sumber.</li>
+              <li><strong>Penyusunan Laporan:</strong> Peserta didik menyusun hasil kajian dalam bentuk laporan tertulis.</li>
+              <li><strong>Presentasi dan Diskusi:</strong> Peserta didik mempresentasikan hasil kajian dan berdiskusi.</li>
+            </ol>
+          `
+        }
+      };
+      return sintaks[praktik] || sintaks['PjBL'];
+    }
+
+    function generateAsesmenAwal(data) {
+      return `
+        <p style="text-align: justify; margin-bottom: 10px;">Asesmen awal dilakukan untuk mengetahui pengetahuan awal, kesiapan belajar, dan profil peserta didik terkait tema "${data.tema}".</p>
+        
+        <p style="font-weight: 600; margin-bottom: 5px;">Teknik: Tanya Jawab dan Observasi</p>
+        <p style="margin-bottom: 10px;">Contoh Pertanyaan Pemantik:</p>
+        <ol style="margin: 0 0 15px 0; padding-left: 20px;">
+          <li>Apa yang kalian ketahui tentang ${data.tema}?</li>
+          <li>Pernahkah kalian mengalami atau melihat hal yang berkaitan dengan ${data.tema}?</li>
+          <li>Mengapa menurut kalian ${data.tema} penting untuk dipelajari?</li>
+        </ol>
+        
+        <p style="font-weight: 600; margin-bottom: 10px;">Rubrik Penilaian Asesmen Awal:</p>
+        <table class="output-table">
+          <tr style="background: #f3f4f6;">
+            <th>Aspek</th>
+            <th>Skor 4 (Sangat Baik)</th>
+            <th>Skor 3 (Baik)</th>
+            <th>Skor 2 (Cukup)</th>
+            <th>Skor 1 (Perlu Bimbingan)</th>
+          </tr>
+          <tr>
+            <td style="font-weight: 600;">Pengetahuan Awal</td>
+            <td>Memiliki pengetahuan luas dan mendalam tentang tema</td>
+            <td>Memiliki pengetahuan cukup tentang tema</td>
+            <td>Memiliki pengetahuan dasar tentang tema</td>
+            <td>Belum memiliki pengetahuan tentang tema</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 600;">Keaktifan</td>
+            <td>Sangat aktif bertanya dan menjawab</td>
+            <td>Aktif dalam diskusi</td>
+            <td>Cukup aktif dengan dorongan</td>
+            <td>Pasif dalam diskusi</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 600;">Minat Belajar</td>
+            <td>Menunjukkan minat dan antusiasme tinggi</td>
+            <td>Menunjukkan minat yang baik</td>
+            <td>Menunjukkan minat cukup</td>
+            <td>Kurang menunjukkan minat</td>
+          </tr>
+        </table>
+      `;
+    }
+
+    function generateAsesmenProses(data) {
+      return `
+        <p style="text-align: justify; margin-bottom: 10px;">Asesmen proses dilakukan selama kegiatan pembelajaran berlangsung untuk memantau perkembangan peserta didik.</p>
+        
+        <p style="font-weight: 600; margin-bottom: 5px;">Teknik: Observasi, Penilaian Antar Teman, dan Jurnal Belajar</p>
+        
+        <p style="font-weight: 600; margin-bottom: 10px; margin-top: 15px;">Rubrik Penilaian Proses:</p>
+        <table class="output-table">
+          <tr style="background: #f3f4f6;">
+            <th>Aspek</th>
+            <th>Skor 4 (Sangat Baik)</th>
+            <th>Skor 3 (Baik)</th>
+            <th>Skor 2 (Cukup)</th>
+            <th>Skor 1 (Perlu Bimbingan)</th>
+          </tr>
+          <tr>
+            <td style="font-weight: 600;">Kolaborasi</td>
+            <td>Bekerja sama dengan sangat baik, menghargai pendapat, berkontribusi aktif</td>
+            <td>Bekerja sama dengan baik dan berkontribusi</td>
+            <td>Dapat bekerja sama dengan bimbingan</td>
+            <td>Kesulitan bekerja sama dalam kelompok</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 600;">Komunikasi</td>
+            <td>Menyampaikan ide dengan sangat jelas dan terstruktur</td>
+            <td>Menyampaikan ide dengan jelas</td>
+            <td>Menyampaikan ide dengan cukup jelas</td>
+            <td>Kesulitan menyampaikan ide</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 600;">Berpikir Kritis</td>
+            <td>Menganalisis dan mengevaluasi informasi dengan sangat baik</td>
+            <td>Menganalisis informasi dengan baik</td>
+            <td>Dapat menganalisis dengan bimbingan</td>
+            <td>Kesulitan menganalisis informasi</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 600;">Kreativitas</td>
+            <td>Menghasilkan ide/solusi yang sangat kreatif dan inovatif</td>
+            <td>Menghasilkan ide/solusi yang kreatif</td>
+            <td>Menghasilkan ide dengan bantuan</td>
+            <td>Kesulitan menghasilkan ide baru</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 600;">Tanggung Jawab</td>
+            <td>Menyelesaikan tugas tepat waktu dengan kualitas sangat baik</td>
+            <td>Menyelesaikan tugas tepat waktu dengan baik</td>
+            <td>Menyelesaikan tugas dengan sedikit keterlambatan</td>
+            <td>Sering tidak menyelesaikan tugas</td>
+          </tr>
+        </table>
+      `;
+    }
+
+    function generateAsesmenAkhir(data) {
+      return `
+        <p style="text-align: justify; margin-bottom: 10px;">Asesmen akhir dilakukan untuk mengukur pencapaian tujuan pembelajaran melalui produk, presentasi, dan portofolio.</p>
+        
+        <p style="font-weight: 600; margin-bottom: 10px;">A. Kisi-Kisi Asesmen Akhir:</p>
+        <table class="output-table" style="margin-bottom: 20px;">
+          <tr style="background: #f3f4f6;">
+            <th>No</th>
+            <th>Tujuan Pembelajaran</th>
+            <th>Indikator</th>
+            <th>Bentuk Asesmen</th>
+          </tr>
+          <tr>
+            <td style="text-align: center;">1</td>
+            <td>Memahami konsep dasar terkait ${data.tema}</td>
+            <td>Peserta didik dapat menjelaskan konsep utama terkait tema</td>
+            <td>Produk (Laporan/Infografis)</td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">2</td>
+            <td>Menganalisis permasalahan terkait ${data.tema}</td>
+            <td>Peserta didik dapat mengidentifikasi dan menganalisis permasalahan</td>
+            <td>Presentasi</td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">3</td>
+            <td>Menciptakan solusi/produk terkait ${data.tema}</td>
+            <td>Peserta didik dapat menghasilkan produk yang relevan dan berkualitas</td>
+            <td>Produk Proyek</td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">4</td>
+            <td>Merefleksikan pembelajaran</td>
+            <td>Peserta didik dapat melakukan refleksi dan evaluasi diri</td>
+            <td>Portofolio</td>
+          </tr>
+        </table>
+
+        <p style="font-weight: 600; margin-bottom: 10px;">B. Rubrik Penilaian Produk/Proyek:</p>
+        <table class="output-table" style="margin-bottom: 20px;">
+          <tr style="background: #f3f4f6;">
+            <th>Aspek</th>
+            <th>Skor 4 (Sangat Baik)</th>
+            <th>Skor 3 (Baik)</th>
+            <th>Skor 2 (Cukup)</th>
+            <th>Skor 1 (Perlu Bimbingan)</th>
+          </tr>
+          <tr>
+            <td style="font-weight: 600;">Kesesuaian dengan Tema</td>
+            <td>Produk sangat sesuai dan mencakup semua aspek tema</td>
+            <td>Produk sesuai dengan tema</td>
+            <td>Produk cukup sesuai dengan tema</td>
+            <td>Produk kurang sesuai dengan tema</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 600;">Kreativitas & Inovasi</td>
+            <td>Sangat kreatif, inovatif, dan orisinal</td>
+            <td>Kreatif dan ada unsur inovasi</td>
+            <td>Cukup kreatif</td>
+            <td>Kurang menunjukkan kreativitas</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 600;">Kualitas Produk</td>
+            <td>Kualitas sangat baik, rapi, dan detail</td>
+            <td>Kualitas baik dan rapi</td>
+            <td>Kualitas cukup baik</td>
+            <td>Kualitas perlu ditingkatkan</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 600;">Kelengkapan</td>
+            <td>Semua komponen lengkap dan sistematis</td>
+            <td>Komponen lengkap</td>
+            <td>Sebagian komponen lengkap</td>
+            <td>Banyak komponen yang belum lengkap</td>
+          </tr>
+        </table>
+
+        <p style="font-weight: 600; margin-bottom: 10px;">C. Rubrik Penilaian Presentasi:</p>
+        <table class="output-table">
+          <tr style="background: #f3f4f6;">
+            <th>Aspek</th>
+            <th>Skor 4 (Sangat Baik)</th>
+            <th>Skor 3 (Baik)</th>
+            <th>Skor 2 (Cukup)</th>
+            <th>Skor 1 (Perlu Bimbingan)</th>
+          </tr>
+          <tr>
+            <td style="font-weight: 600;">Penguasaan Materi</td>
+            <td>Sangat menguasai materi, dapat menjawab semua pertanyaan</td>
+            <td>Menguasai materi dengan baik</td>
+            <td>Cukup menguasai materi</td>
+            <td>Kurang menguasai materi</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 600;">Penyampaian</td>
+            <td>Sangat jelas, terstruktur, dan menarik</td>
+            <td>Jelas dan terstruktur</td>
+            <td>Cukup jelas</td>
+            <td>Kurang jelas</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 600;">Media Presentasi</td>
+            <td>Media sangat menarik, informatif, dan mendukung</td>
+            <td>Media menarik dan informatif</td>
+            <td>Media cukup mendukung</td>
+            <td>Media kurang mendukung</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 600;">Tanya Jawab</td>
+            <td>Menjawab semua pertanyaan dengan sangat baik</td>
+            <td>Menjawab pertanyaan dengan baik</td>
+            <td>Dapat menjawab sebagian pertanyaan</td>
+            <td>Kesulitan menjawab pertanyaan</td>
+          </tr>
+        </table>
+
+        <p style="font-weight: 600; margin-top: 20px; margin-bottom: 10px;">D. Pedoman Penskoran:</p>
+        <table class="output-table">
+          <tr style="background: #f3f4f6;">
+            <th>Rentang Skor</th>
+            <th>Predikat</th>
+            <th>Keterangan</th>
+          </tr>
+          <tr>
+            <td style="text-align: center;">90 - 100</td>
+            <td style="text-align: center;">A (Sangat Baik)</td>
+            <td>Peserta didik telah mencapai semua tujuan pembelajaran dengan sangat baik</td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">80 - 89</td>
+            <td style="text-align: center;">B (Baik)</td>
+            <td>Peserta didik telah mencapai tujuan pembelajaran dengan baik</td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">70 - 79</td>
+            <td style="text-align: center;">C (Cukup)</td>
+            <td>Peserta didik telah mencapai sebagian besar tujuan pembelajaran</td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">< 70</td>
+            <td style="text-align: center;">D (Perlu Bimbingan)</td>
+            <td>Peserta didik memerlukan bimbingan lebih lanjut</td>
+          </tr>
+        </table>
+      `;
+    }
+
+    function generateRingkasanMateri(data) {
+      return `
+        <div style="border: 1px solid #d1d5db; border-radius: 8px; padding: 15px; background: #f9fafb;">
+          <h5 style="font-weight: 600; margin-bottom: 10px;">Ringkasan Materi: ${data.tema}</h5>
+          
+          <p style="font-weight: 600; margin-top: 15px;">1. Pengertian dan Konsep Dasar</p>
+          <p style="text-align: justify;">Tema "${data.tema}" merupakan topik pembelajaran yang relevan dengan kehidupan sehari-hari peserta didik. Melalui pembelajaran ini, peserta didik akan memahami konsep-konsep dasar, menganalisis permasalahan yang ada, dan mengembangkan solusi yang kreatif dan inovatif.</p>
+          
+          <p style="font-weight: 600; margin-top: 15px;">2. Aspek-Aspek Penting</p>
+          <ul style="margin: 0; padding-left: 20px;">
+            <li>Aspek pengetahuan: memahami teori dan konsep terkait tema</li>
+            <li>Aspek keterampilan: menerapkan pengetahuan dalam proyek nyata</li>
+            <li>Aspek sikap: mengembangkan karakter sesuai Profil Pelajar Pancasila</li>
+          </ul>
+          
+          <p style="font-weight: 600; margin-top: 15px;">3. Relevansi dengan Kehidupan</p>
+          <p style="text-align: justify;">Pembelajaran ini dirancang untuk memberikan pengalaman belajar yang bermakna dan dapat diterapkan dalam kehidupan nyata. Peserta didik akan belajar untuk mengidentifikasi masalah, mencari solusi, dan berkontribusi positif bagi lingkungan sekitar.</p>
+          
+          <p style="font-weight: 600; margin-top: 15px;">4. Dimensi Profil Pelajar Pancasila yang Dikembangkan</p>
+          <ul style="margin: 0; padding-left: 20px;">
+            ${data.dimensi.map(d => `<li>${d}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
+    function generateLKPD(data) {
+      return `
+        <div style="border: 1px solid #d1d5db; border-radius: 8px; padding: 15px; background: #fff; margin-top: 15px;">
+          <div style="text-align: center; border-bottom: 2px solid #1e3a5f; padding-bottom: 15px; margin-bottom: 20px;">
+            <h4 style="font-size: 14pt; font-weight: bold; margin-bottom: 5px;">LEMBAR KERJA PESERTA DIDIK (LKPD)</h4>
+            <p style="font-size: 12pt; font-weight: 600;">Tema: ${data.tema}</p>
+          </div>
+          
+          <div style="margin-bottom: 20px;">
+            <table style="width: 100%; border: none;">
+              <tr>
+                <td style="width: 50%; border: none; padding: 5px 0;">Nama Peserta Didik: ................................</td>
+                <td style="width: 50%; border: none; padding: 5px 0;">Kelas: ${data.kelas}</td>
+              </tr>
+              <tr>
+                <td style="border: none; padding: 5px 0;">Kelompok: ................................</td>
+                <td style="border: none; padding: 5px 0;">Tanggal: ................................</td>
+              </tr>
+            </table>
+          </div>
+
+          <div style="background: #eff6ff; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+            <p style="font-weight: 600; margin-bottom: 10px;">🎯 Tujuan Pembelajaran:</p>
+            <p style="text-align: justify;">${data.tujuan}</p>
+          </div>
+
+          <div style="margin-bottom: 20px;">
+            <p style="font-weight: 600; margin-bottom: 10px;">📋 Kegiatan 1: Eksplorasi Awal</p>
+            <p style="margin-bottom: 10px;">Jawablah pertanyaan-pertanyaan berikut berdasarkan pengetahuan dan pengalamanmu!</p>
+            
+            <div style="border: 1px dashed #9ca3af; padding: 15px; border-radius: 8px; margin-bottom: 10px;">
+              <p style="font-weight: 500;">1. Apa yang kamu ketahui tentang "${data.tema}"?</p>
+              <div style="border-bottom: 1px dotted #d1d5db; height: 25px; margin: 10px 0;"></div>
+              <div style="border-bottom: 1px dotted #d1d5db; height: 25px; margin: 10px 0;"></div>
+              <div style="border-bottom: 1px dotted #d1d5db; height: 25px; margin: 10px 0;"></div>
+            </div>
+            
+            <div style="border: 1px dashed #9ca3af; padding: 15px; border-radius: 8px; margin-bottom: 10px;">
+              <p style="font-weight: 500;">2. Mengapa tema ini penting untuk dipelajari?</p>
+              <div style="border-bottom: 1px dotted #d1d5db; height: 25px; margin: 10px 0;"></div>
+              <div style="border-bottom: 1px dotted #d1d5db; height: 25px; margin: 10px 0;"></div>
+              <div style="border-bottom: 1px dotted #d1d5db; height: 25px; margin: 10px 0;"></div>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 20px;">
+            <p style="font-weight: 600; margin-bottom: 10px;">📝 Kegiatan 2: Investigasi dan Pengumpulan Data</p>
+            <p style="margin-bottom: 10px;">Lakukan investigasi bersama kelompokmu dan catat hasilnya!</p>
+            
+            <table class="output-table">
+              <tr style="background: #f3f4f6;">
+                <th style="width: 5%;">No</th>
+                <th style="width: 30%;">Aspek yang Diamati</th>
+                <th style="width: 45%;">Hasil Pengamatan</th>
+                <th style="width: 20%;">Sumber Data</th>
+              </tr>
+              <tr>
+                <td style="text-align: center;">1</td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td style="text-align: center;">2</td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td style="text-align: center;">3</td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td style="text-align: center;">4</td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td style="text-align: center;">5</td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+            </table>
+          </div>
+
+          <div style="margin-bottom: 20px;">
+            <p style="font-weight: 600; margin-bottom: 10px;">💡 Kegiatan 3: Analisis dan Perencanaan Solusi</p>
+            
+            <div style="border: 1px dashed #9ca3af; padding: 15px; border-radius: 8px; margin-bottom: 10px;">
+              <p style="font-weight: 500;">1. Berdasarkan hasil investigasi, apa permasalahan yang kamu temukan?</p>
+              <div style="border-bottom: 1px dotted #d1d5db; height: 25px; margin: 10px 0;"></div>
+              <div style="border-bottom: 1px dotted #d1d5db; height: 25px; margin: 10px 0;"></div>
+            </div>
+            
+            <div style="border: 1px dashed #9ca3af; padding: 15px; border-radius: 8px; margin-bottom: 10px;">
+              <p style="font-weight: 500;">2. Solusi/produk apa yang akan kamu dan kelompokmu buat?</p>
+              <div style="border-bottom: 1px dotted #d1d5db; height: 25px; margin: 10px 0;"></div>
+              <div style="border-bottom: 1px dotted #d1d5db; height: 25px; margin: 10px 0;"></div>
+            </div>
+            
+            <div style="border: 1px dashed #9ca3af; padding: 15px; border-radius: 8px;">
+              <p style="font-weight: 500;">3. Buatlah rencana kerja kelompokmu!</p>
+              <table class="output-table" style="margin-top: 10px;">
+                <tr style="background: #f3f4f6;">
+                  <th>No</th>
+                  <th>Kegiatan</th>
+                  <th>Penanggung Jawab</th>
+                  <th>Waktu</th>
+                </tr>
+                <tr><td>1</td><td></td><td></td><td></td></tr>
+                <tr><td>2</td><td></td><td></td><td></td></tr>
+                <tr><td>3</td><td></td><td></td><td></td></tr>
+                <tr><td>4</td><td></td><td></td><td></td></tr>
+              </table>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 20px;">
+            <p style="font-weight: 600; margin-bottom: 10px;">🔄 Kegiatan 4: Refleksi Pembelajaran</p>
+            
+            <div style="border: 1px dashed #9ca3af; padding: 15px; border-radius: 8px; margin-bottom: 10px;">
+              <p style="font-weight: 500;">1. Apa yang sudah kamu pelajari dari kegiatan ini?</p>
+              <div style="border-bottom: 1px dotted #d1d5db; height: 25px; margin: 10px 0;"></div>
+              <div style="border-bottom: 1px dotted #d1d5db; height: 25px; margin: 10px 0;"></div>
+            </div>
+            
+            <div style="border: 1px dashed #9ca3af; padding: 15px; border-radius: 8px; margin-bottom: 10px;">
+              <p style="font-weight: 500;">2. Kesulitan apa yang kamu hadapi dan bagaimana cara mengatasinya?</p>
+              <div style="border-bottom: 1px dotted #d1d5db; height: 25px; margin: 10px 0;"></div>
+              <div style="border-bottom: 1px dotted #d1d5db; height: 25px; margin: 10px 0;"></div>
+            </div>
+            
+            <div style="border: 1px dashed #9ca3af; padding: 15px; border-radius: 8px;">
+              <p style="font-weight: 500;">3. Apa yang ingin kamu pelajari lebih lanjut tentang tema ini?</p>
+              <div style="border-bottom: 1px dotted #d1d5db; height: 25px; margin: 10px 0;"></div>
+              <div style="border-bottom: 1px dotted #d1d5db; height: 25px; margin: 10px 0;"></div>
+            </div>
+          </div>
+
+          <div style="background: #fef3c7; padding: 15px; border-radius: 8px; margin-top: 20px;">
+            <p style="font-weight: 600; margin-bottom: 5px;">📌 Catatan Guru:</p>
+            <div style="border-bottom: 1px dotted #92400e; height: 25px; margin: 10px 0;"></div>
+            <div style="border-bottom: 1px dotted #92400e; height: 25px; margin: 10px 0;"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Show toast notification
+    function showToast(message, type = 'success') {
+      toastMessage.textContent = message;
+      toast.className = `fixed bottom-4 right-4 px-6 py-3 rounded-lg shadow-lg z-50 flex items-center gap-2 ${type === 'error' ? 'bg-red-600' : 'bg-green-600'} text-white`;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3000);
+    }
+
+    // Print functionality - Direct to printer
+    const printBtn = document.getElementById('print-btn');
+    printBtn.addEventListener('click', () => {
+      // Hide elements that shouldn't be printed
+      const noPrintElements = document.querySelectorAll('.no-print');
+      noPrintElements.forEach(el => el.style.display = 'none');
+      
+      // Trigger browser print dialog
+      window.print();
+      
+      // Restore hidden elements after print dialog
+      setTimeout(() => {
+        noPrintElements.forEach(el => el.style.display = '');
+      }, 100);
+      
+      showToast('Dialog cetak dibuka!');
+    });
+
+    // Download as Word functionality (MS Word compatible format)
+    const downloadBtn = document.getElementById('download-btn');
+    downloadBtn.addEventListener('click', () => {
+      try {
+        const content = outputContent.innerHTML;
+        
+        // Get form data for filename
+        const tema = document.getElementById('tema').value || 'RPK';
+        const kelas = document.getElementById('kelas').value || '';
+        const today = new Date().toISOString().slice(0,10);
+        const filename = `RPK_${tema.replace(/\s+/g, '_')}_Kelas_${kelas}_${today}.doc`;
+        
+        // Create complete HTML document with Word-specific XML namespaces
+        const wordDocument = `<!DOCTYPE html>
+<html xmlns:v="urn:schemas-microsoft-com:vml" 
+      xmlns:o="urn:schemas-microsoft-com:office:office" 
+      xmlns:w="urn:schemas-microsoft-com:office:word" 
+      xmlns:m="http://schemas.microsoft.com/office/2004/12/omml" 
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="ProgId" content="Word.Document">
+  <meta name="Generator" content="Microsoft Word">
+  <meta name="Originator" content="Microsoft Word">
+  <!--[if gte mso 9]>
+  <xml>
+    <w:WordDocument>
+      <w:View>Print</w:View>
+      <w:Zoom>100</w:Zoom>
+      <w:DoNotOptimizeForBrowser/>
+    </w:WordDocument>
+  </xml>
+  <![endif]-->
+  <style>
+    /* Font and basic formatting */
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 12pt;
+      line-height: 1.6;
+      margin: 1in;
+      text-align: justify;
+    }
+    
+    /* Headings */
+    h1 {
+      font-size: 18pt;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 8pt;
+      margin-top: 12pt;
+    }
+    
+    h2 {
+      font-size: 14pt;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 12pt;
+      margin-top: 8pt;
+    }
+    
+    h3 {
+      font-size: 12pt;
+      font-weight: bold;
+      margin-top: 18pt;
+      margin-bottom: 10pt;
+    }
+    
+    h4 {
+      font-size: 11pt;
+      font-weight: bold;
+      margin-top: 12pt;
+      margin-bottom: 8pt;
+    }
+    
+    h5 {
+      font-size: 11pt;
+      font-weight: bold;
+      margin-top: 10pt;
+      margin-bottom: 6pt;
+    }
+    
+    /* Paragraphs */
+    p {
+      margin-top: 0pt;
+      margin-bottom: 8pt;
+      text-align: justify;
+    }
+    
+    /* Tables */
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 10pt;
+      margin-bottom: 15pt;
+    }
+    
+    table.output-table th,
+    table.output-table td {
+      border: 1px solid #000000;
+      padding: 8pt 10pt;
+      text-align: justify;
+      vertical-align: top;
+    }
+    
+    table.output-table th {
+      background-color: #f3f4f6;
+      font-weight: bold;
+      text-align: center;
+    }
+    
+    table tr th {
+      background-color: #f3f4f6;
+      font-weight: bold;
+    }
+    
+    /* Lists */
+    ul, ol {
+      margin-top: 0pt;
+      margin-bottom: 8pt;
+      padding-left: 30pt;
+    }
+    
+    li {
+      margin-bottom: 4pt;
+      text-align: justify;
+    }
+    
+    /* Special backgrounds */
+    div[style*="background: #eff6ff"],
+    div[style*="background: #fef3c7"],
+    div[style*="background: #f9fafb"] {
+      padding: 12pt;
+      margin: 10pt 0;
+      border: 1px solid #d1d5db;
+      border-radius: 8pt;
+    }
+    
+    /* Page breaks */
+    .page-break {
+      page-break-before: always;
+    }
+    
+    @page {
+      size: A4;
+      margin: 1in;
+    }
+    
+    /* Print specific styles */
+    @media print {
+      body {
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  ${content}
+</body>
+</html>`;
+        
+        // Create Blob with proper BOM for UTF-8 encoding
+        const blob = new Blob(['\ufeff', wordDocument], {
+          type: 'application/msword;charset=utf-8'
+        });
+        
+        // Create and trigger download
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        link.style.display = 'none';
+        
+        document.body.appendChild(link);
+        link.click();
+        
+        // Cleanup
+        setTimeout(() => {
+          document.body.removeChild(link);
+          URL.revokeObjectURL(url);
+        }, 100);
+        
+        showToast('Dokumen Word berhasil diunduh!');
+      } catch (err) {
+        console.error('Download error:', err);
+        showToast('Gagal mengunduh dokumen. Coba lagi.', 'error');
+      }
+    });
+
+    // Create new RPK
+    newBtn.addEventListener('click', () => {
+      form.reset();
+      kelasSelect.innerHTML = '<option value="">Pilih Jenjang Dulu</option>';
+      kelasSelect.disabled = true;
+      kelasSelect.classList.add('bg-gray-100');
+      praktikContainer.innerHTML = '<p class="text-gray-500 text-sm italic">Masukkan jumlah pertemuan (1-16) untuk mengatur praktik pedagogis.</p>';
+      outputSection.classList.add('hidden');
+      formSection.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c8a1a0080b24acb',t:'MTc3MDIwNzQxMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
